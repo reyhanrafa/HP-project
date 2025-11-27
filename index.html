@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Una Antik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"> <!-- Font elegan untuk judul -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ffe4e1); /* Gradient background untuk variasi warna */
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite; /* Animasi background bergerak */
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0; /* Pastikan margin 0 untuk layar penuh */
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .anniversary-text {
+            font-family: 'Dancing Script', cursive; /* Font elegan untuk judul */
+            font-size: 2.5em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite, fadeIn 3s ease-in-out;
+            margin-bottom: 20px;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.8) url('https://www.transparenttextures.com/patterns/paper.png') repeat; /* Background gambar kertas */
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: slideIn 2s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .image-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .editable-image {
+            max-width: 100%; /* Responsif: gambar akan menyesuaikan lebar kontainer */
+            height: auto;
+            border-radius: 10px;
+            border: 5px solid #ff69b4; /* Bingkai berwarna pink */
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.2); /* Efek bingkai dalam dan luar */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .editable-image:hover {
+            transform: scale(1.05);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2), 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .flower {
+            position: absolute;
+            font-size: 2em;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .flower.top-left { top: -20px; left: -20px; }
+        .flower.top-right { top: -20px; right: -20px; }
+        .flower.bottom-left { bottom: -20px; left: -20px; }
+        .flower.bottom-right { bottom: -20px; right: -20px; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .editable-text {
+            font-size: 1.2em;
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            min-height: 100px;
+            background: rgba(255, 255, 255, 0.9); /* Latar putih transparan untuk kontras */
+            transition: border-color 0.3s ease;
+            width: 100%; /* Responsif: lebar penuh */
+            box-sizing: border-box; /* Pastikan padding tidak menambah lebar */
+        }
+        .editable-text:focus {
+            border-color: #ffb6c1;
+            outline: none;
+        }
+        .balloon {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle at 50% 20%, #ff69b4, #ffb6c1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: rise 6s linear infinite;
+            pointer-events: none;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 10px;
+            background: #000;
+        }
+        @keyframes rise {
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+        .icon {
+            font-size: 2em;
+            margin: 10px;
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #ffb6c1;
+        }
+
+        /* Media Queries untuk Responsivitas */
+        @media (max-width: 768px) { /* Untuk handphone dan tablet kecil */
+            body {
+                padding: 10px; /* Kurangi padding di layar kecil */
+            }
+            .anniversary-text {
+                font-size: 1.8em; /* Kurangi ukuran font untuk layar kecil */
+            }
+            .card {
+                padding: 15px; /* Kurangi padding kartu */
+                margin: 10px auto; /* Kurangi margin */
+            }
+            .editable-image {
+                max-width: 90%; /* Gambar lebih kecil di mobile */
+                border-width: 3px; /* Bingkai lebih tipis di mobile */
+            }
+            .flower {
+                font-size: 1.5em; /* Bunga lebih kecil di mobile */
+            }
+            .editable-text {
+                font-size: 1em; /* Kurangi font teks */
+                padding: 10px; /* Kurangi padding */
+            }
+            .icon {
+                font-size: 1.5em; /* Kurangi ukuran ikon */
+            }
+            button {
+                padding: 8px 15px; /* Kurangi padding tombol */
+                font-size: 0.9em; /* Kurangi font tombol */
+            }
+            .balloon {
+                width: 15px; /* Balon lebih kecil di mobile */
+                height: 22px;
+            }
+        }
+
+        @media (min-width: 1200px) { /* Untuk laptop besar */
+            .anniversary-text {
+                font-size: 3em; /* Tingkatkan ukuran font di layar besar */
+            }
+            .card {
+                max-width: 600px; /* Tingkatkan lebar kartu */
+            }
+            .editable-image {
+                max-width: 400px; /* Gambar lebih besar di desktop */
+                border-width: 7px; /* Bingkai lebih tebal di desktop */
+            }
+            .flower {
+                font-size: 2.5em; /* Bunga lebih besar di desktop */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ikon berputar untuk menambah kesan hidup -->
+    <div class="icon">🎉</div>
+
+    <!-- Bagian ucapan dengan animasi (tidak perlu diubah, tapi bisa disesuaikan jika mau) -->
+    <div class="anniversary-text">
+        Happy Anniversary ke 1 Tahun Una Antik! 🎂
+    </div>
+
+    <!-- Kartu untuk mengelompokkan elemen agar tidak monoton -->
+    <div class="card">
+        <!-- Kontainer gambar dengan bunga di sekitar -->
+        <div class="image-container">
+            <!-- Gambar dengan bingkai: Ganti src dengan URL gambar Anda -->
+            <!-- [EDITABLE: Ganti 'placeholder.jpg' dengan URL gambar yang diinginkan] -->
+            <img src="logo.png" alt="Gambar Anniversary" class="editable-image">
+            <!-- Bunga di sudut -->
+            <div class="flower top-left">🌸</div>
+            <div class="flower top-right">🌺</div>
+            <div class="flower bottom-left">🌻</div>
+            <div class="flower bottom-right">🌷</div>
+        </div>
+
+        <!-- Teks dengan background kertas: Klik dan edit langsung di browser -->
+        <!-- [EDITABLE: Isi teks di sini bisa diubah langsung, atau edit di kode] -->
+        <div contenteditable="true" class="editable-text">
+            Halo una sayang, ga kerasa yah kita udah 1 tahun lagi aku kayak ga percaya 1 tahun ini ternyata secepet ini yah, karena aku masih inget gitu kapan kita awal kita fotbar bareng chattan ditiktok terus kita sama-sama memberitahu keluh kesah kita yang mana akan sulit kalau diceritakan kepada orang lain, aku pengen banget terima kasih yang sebanyak-banyaknya ke una karena una udah pilih lehan buat jadi sahabat terbaik una dan tidak menyerah sama kekurangan aku, keburukan aku, atau hal apapun yang sekiranya akan buruk dimata oranglain, aku hanya pengen bilang sama una, una jangan khawatir atau berpikiran aneh-aneh ketika saat ini aku lagi mencari ilmu, karena lehan udah sayang banget sama una dan gabakal mencari lagi yang lain, dan semoga una juga begitu yah hehehe, dan aku juga ingin minta maaf selama 1 tahun ini aku pernah bikin una sedih,menangis,atau kesel, jujur aku tidak ada keinginan untuk membuat una begitu dan maaf juga belum bisa jadi pacar terbaik buat unaaa, maaf yah websitenya jelek hehehe soalnya aku ono bisa buat beginian 
+            
+            Aku berharap lagu ini akan ada dipernikahan kita nanti,,aamiin
+            I LOVE YOU SAYANG❤️
+            Jangan tinggalin lehan yah hmmmm
+        </div>
+
+        <!-- Tombol untuk melepaskan balon (interaktif) -->
+        <button onclick="startBalloons()">Lepaskan Balon!</button>
+
+        <!-- Tombol untuk start musik -->
+        <button onclick="startMusic()">Start Musik</button>
+
+        <!-- Tombol untuk pause musik -->
+        <button onclick="pauseMusic()">Pause Musik</button>
+    </div>
+
+    <!-- Ikon lain untuk variasi -->
+    <div class="icon">❤️</div>
+
+    <!-- Backsound di latar belakang: Ganti src dengan URL audio Anda -->
+    <!-- [EDITABLE: Ganti 'background-music.mp3' dengan URL file audio yang diinginkan] -->
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="Bandaneira Sampai Jadi Debu (unofficial music video).mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // Fungsi untuk membuat balon terbang ke atas
+        function startBalloons() {
+            for (let i = 0; i < 20; i++) { // Kurangi jumlah untuk balon yang lebih besar
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDelay = Math.random() * 3 + 's';
+                balloon.style.background = `radial-gradient(circle at 50% 20%, ${['#ff69b4', '#ffb6c1', '#ffe4e1', '#ffff00', '#00ff00'][Math.floor(Math.random() * 5)]}, #fff)`;
+                document.body.appendChild(balloon);
+                setTimeout(() => balloon.remove(), 6000);
+            }
+        }
+
+        // Fungsi untuk start musik
+        function startMusic() {
+            const music = document.getElementById('backgroundMusic');
+            music.play();
+        }
+
+        // Fungsi untuk pause musik
+        function pauseMusic() {
+            const music = document.getElementById('backgroundMusic');
+            music.pause();
+        }
+
+        // Program untuk memulai musik saat website dibuka (fallback jika autoplay diblokir)
+        window.addEventListener('load', () => {
+            const music = document.getElementById('backgroundMusic');
+            music.play().catch(() => {
+                // Jika autoplay diblokir oleh browser, musik akan dimulai saat user klik tombol
+                console.log('Autoplay diblokir, gunakan tombol untuk memulai musik.');
+            });
+        });
+    </script>
+</body>
+</html>
